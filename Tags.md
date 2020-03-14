@@ -35,7 +35,7 @@ p    FacetProperty    String
 ## Copy Tags
 Any Tag may be replicated with a different name by copying it.
 ```powershell
-Copy-Item -Path /Tags/t -Destination  /Tags/tt
+PS> Copy-Item -Path /Tags/t -Destination  /Tags/tt
 ```
 A copy of a Tag will always replicate the source Tags Facet Properties with the same name and type. But these are different properties from the perspective of the data model.
 
