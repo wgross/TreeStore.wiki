@@ -48,19 +48,19 @@ PS> Copy-Item -Path /Tags/t -Destination  /Tags/tt
 A copy of a Tag will always replicate the source Tags Facet Properties with the same name and type. But these are different properties from the perspective of the data model.
 
 ### Copy Facet Properties Between Tags
-If a Facet properties was created at a Tag and is needed by another Tag with the same definition (Name, ValueType) it can be copied to the other tag:
+If a Facet properties was created at a Tag and is needed by another Tag with the same definition (Name, ValueType) it can be copied to thie other tag:
 ```powershell
 PS> Copy-Item -Path /Tags/t/p -Destination /Tags/tt
 ```
 
 ### Move Facet Properties Between Tags
-A Facet properties might be move from one Tag to another. Any data assigned to Items which are annotated by the Tag will also show the assigned value. This is possible because the value is associated with the properties unique id. A Properties name and association with a Tag is stored independently.
+A Facet property might be moved from one Tag to another. Any data assigned to Items which are annotated with the Tag will also show the assigned value. This is possible because the value is associated with the Facet Properties internal identifier. The properties name and association with a specific Tag is stored independently.
 ```powershell
 PS> Copy-Item -Path /Tags/t/p -Destination /Tags/tt
 ```
 
 ### Rename Facet Properties
-It is also possible to assign a different name to this property:
+It is also to rename a property. The same restrictions to renaming apply as in creation of the property. Internal names and duplicate names aren't allowed.
 ```powershell
 PS> Rename-Item -Path /Tags/t/p -NewName x
 ```
