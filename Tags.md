@@ -11,7 +11,7 @@ t        Tag {}
 ```
 The Tag written to the pipe by the New-Item Cmdlet shows by default the tags name and the facet property names defined by it. After creation the tags doesn't have any properties.
 
-Assigning an empty Tag can be seen as a classification of an item. But a Tag can also add data properties called (facet properties) to a an item
+Assigning an empty Tag can be seen as a classification of an item. But a Tag can also add data properties called (facet properties) to a an item.
 
 ### Creating Facet Properties
 Facet properties are created as child items of a Tag. Their name is unique within the Tag and any property must have a data type assigned. Available data types are:
@@ -22,6 +22,11 @@ Facet properties are created as child items of a Tag. Their name is unique withi
 * Double: a floating pint number [see MSDN](https://docs.microsoft.com/en-us/dotnet/api/system.double)
 * Guid: a gloabll unique identifier [see MSDN](https://docs.microsoft.com/en-us/dotnet/api/system.guid)
 * Long: a number with decimals [see MSDN](https://docs.microsoft.com/en-us/dotnet/api/system.long)
+
+Names of Facet Properties exclude names which are already used internally to describe Facet Properties. These are:
+* Id
+* Name
+* ValueType
 
 A Facet Property is created by creating a new item as child item to a Tag:
 ```powershell
