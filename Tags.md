@@ -22,6 +22,7 @@ Facet properties are created as child items of a Tag. Their name is unique withi
 * Double: a floating pint number [see MSDN](https://docs.microsoft.com/en-us/dotnet/api/system.double)
 * Guid: a gloabll unique identifier [see MSDN](https://docs.microsoft.com/en-us/dotnet/api/system.guid)
 * Long: a number with decimals [see MSDN](https://docs.microsoft.com/en-us/dotnet/api/system.long)
+
 A Facet Property is created by creating a new item as child item to a Tag:
 ```powershell
 PS> New-Item /Tags/t/p -ValueType String
@@ -31,27 +32,28 @@ Name      ItemType ValueType
 p    FacetProperty    String          
 ```
 
-# Managing Tags and Facet properties
-## Copy Tags
+## Managing Tags and Facet Properties
+It is possible to rearrange some aspects of TreeStores data model any any time after creation. 
+### Copy Tags
 Any Tag may be replicated with a different name by copying it.
 ```powershell
 PS> Copy-Item -Path /Tags/t -Destination  /Tags/tt
 ```
 A copy of a Tag will always replicate the source Tags Facet Properties with the same name and type. But these are different properties from the perspective of the data model.
 
-## Copy Facet Properties Between Tags
+### Copy Facet Properties Between Tags
 If a Facet properties was created at a Tag and is needed by another Tag with the same definition (Name, ValueType) it can be copied to the other tag:
 ```powershell
 PS> Copy-Item -Path /Tags/t/p -Destination /Tags/tt
 ```
 
-## Move Facet Properties Between Tags
-A Facet properties might be move from one Tag to another. Any data asigned to Items which are annotated by the Tag will also show the assigned value. This is possible because the value is associated with the properties unique id. A Properties name and association with a Tag is stored independently.
+### Move Facet Properties Between Tags
+A Facet properties might be move from one Tag to another. Any data assigned to Items which are annotated by the Tag will also show the assigned value. This is possible because the value is associated with the properties unique id. A Properties name and association with a Tag is stored independently.
 ```powershell
 PS> Copy-Item -Path /Tags/t/p -Destination /Tags/tt
 ```
 
-## Rename Facet Properties
+### Rename Facet Properties
 It is also possible to assign a different name to this property:
 ```powershell
 PS> Rename-Item -Path /Tags/t/p -NewName x
