@@ -27,6 +27,7 @@ Names of Facet Properties exclude names which are already used internally to des
 * Id
 * Name
 * ValueType
+* ItemType
 
 A Facet Property is created by creating a new item as child item to a Tag:
 ```powershell
