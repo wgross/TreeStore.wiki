@@ -1,17 +1,15 @@
-Tags are TreeStores representations of data structures. They can be assigned to other item of the TreeStore file system like entities and relationships. 
+Tags are TreeStores representations of data structures. They can be assigned to other item of the TreeStore file system like entities. Assigning an empty Tag can be used as a classification of an item. But a Tag can also add data properties called (facet properties) to a an item.
 
 ## Creating Tags
 Tags are created by creating a new item in the /Tags directory: 
 ```powershell
-PS> New-Item /Tags/t
+PS> New-Item /Tags/example_tag
 
-Name ItemType Properties
----- -------- ----------
-t        Tag {}
+Name        ItemType 
+----        -------- 
+example_tag      Tag 
 ```
-The Tag written to the pipe by the New-Item Cmdlet shows by default the tags name and the facet property names defined by it. After creation the tags doesn't have any properties.
-
-Assigning an empty Tag can be seen as a classification of an item. But a Tag can also add data properties called (facet properties) to a an item.
+The Tag written to the pipe by the New-Item Cmdlet shows by default the tags name and the TreeStore ItemType 'Tag'. After creation the tags doesn't have any facet properties.
 
 ### Creating Facet Properties
 Facet properties are created as child items of a Tag. Their name is unique within the Tag and any property must have a data type assigned. Available data types are:
@@ -31,15 +29,23 @@ Names of Facet Properties exclude names which are already used internally to des
 
 A Facet Property is created by creating a new item as child item to a Tag:
 ```powershell
-PS> New-Item /Tags/t/p -ValueType String
+PS> New-Item /Tags/example_tag/example_property -ValueType String
                                       
 Name      ItemType ValueType          
 ----      -------- ---------          
 p    FacetProperty    String          
 ```
+The facet properties type can't be changed afterwards. Facet properties also don't support the Set-ItemProperty cmdlet to rename the property.
 
 ## Managing Tags and Facet Properties
 It is possible to rearrange some aspects of TreeStores data model any any time after creation. 
+
+### Rename Tags
+A tags name can be changed at any time:
+```powershell
+PS>  Rename-Item .\example_tag -NewName changed_name
+```
+
 ### Copy Tags
 Any Tag may be replicated with a different name by copying it.
 ```powershell
@@ -47,8 +53,14 @@ PS> Copy-Item -Path /Tags/t -Destination  /Tags/tt
 ```
 A copy of a Tag will always replicate the source Tags Facet Properties with the same name and type. But these are different properties from the perspective of the data model.
 
+### Rename Facet Properties
+Like tags facet properties can renamed at any time:
+```powershell
+PS> Rename-Item .\example_tag\example_property -NewName changed_name
+```
+
 ### Copy Facet Properties Between Tags
-If a Facet properties was created at a Tag and is needed by another Tag with the same definition (Name, ValueType) it can be copied to thie other tag:
+If a Facet properties was created at a Tag and is needed by another Tag with the same definition (Name, ValueType) it can be copied to the other tag:
 ```powershell
 PS> Copy-Item -Path /Tags/t/p -Destination /Tags/tt
 ```
@@ -57,12 +69,6 @@ PS> Copy-Item -Path /Tags/t/p -Destination /Tags/tt
 A Facet property might be moved from one Tag to another. Any data assigned to Items which are annotated with the Tag will also show the assigned value. This is possible because the value is associated with the Facet Properties internal identifier. The properties name and association with a specific Tag is stored independently.
 ```powershell
 PS> Copy-Item -Path /Tags/t/p -Destination /Tags/tt
-```
-
-### Rename Facet Properties
-It is also to rename a property. The same restrictions to renaming apply as in creation of the property. Internal names and duplicate names aren't allowed.
-```powershell
-PS> Rename-Item -Path /Tags/t/p -NewName x
 ```
 
 
