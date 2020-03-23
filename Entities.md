@@ -69,7 +69,7 @@ Entities can be removed at any time. Data of attached tags will be lost:
 ```powershell
 PS> Remove-Item /Entities/example_entity
 ```
-Enties may be moved or copied between categories ([more about Categeories...](https://github.com/wgross/TreeStore/wiki/Categories))
+Enties may be moved or copied between categories ([more about Categories...](https://github.com/wgross/TreeStore/wiki/Categories))
 
 
 
