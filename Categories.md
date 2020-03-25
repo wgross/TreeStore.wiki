@@ -1,6 +1,6 @@
-Categories are meant to group similar entities together. If entites are the files of the TreeStore filesystem the categories are the directories. The Upmost category /Entites is always there and can't be removed but underneath it categories and subcategories may be created. 
+Categories are meant to group similar entities together. If entities are the files of the TreeStore file system the categories are the directories. The Upmost category /Entities is always there and can't be removed but underneath it categories and subcategories may be created. 
 
-## Creating Entites
+## Creating Categories
 A new category may be created with the New-Item cmdlet using the parameter -ItemType Category:
 ```powershell
 PS> New-Item /Entities/example_category -ItemType Category
@@ -9,3 +9,23 @@ Name             ItemType
 ----             --------
 example_category Category
 ```
+The output shows the name and the ItemType of the newly created category.
+
+## Managing Categories
+Categories can be renamed at any time:
+```powershell
+PS> Rename-item /Entities/example_category -NewName changed_name
+```
+Categories can be copied with a new name or into another category
+```powershell
+PS> Copy-Item /Entities/example_category ./Entities/other_category/changed_name
+```
+Similar to the powershell file system provider a copy doesn't include item in the source directory. Thes can be in clude by specifying the -Recurse parameter:
+```powershell
+PS> Copy-Item /Entities/example_category /Entities/other_category/changed_name -Recurse
+```
+The category /Entities/other_category/changed_name does now contain copies of the entities and categories of the source category.
+
+
+
+
