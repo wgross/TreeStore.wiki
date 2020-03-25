@@ -25,6 +25,11 @@ Similar to the powershell file system provider a copy doesn't include item in th
 PS> Copy-Item /Entities/example_category /Entities/other_category/changed_name -Recurse
 ```
 The category /Entities/other_category/changed_name does now contain copies of the entities and categories of the source category.
+An empty category can be removed at any time:
+```powershell
+PS> Remove-Item /Entites/example_category
+```
+
 
 
 
