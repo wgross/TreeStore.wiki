@@ -20,20 +20,23 @@ Categories can be copied with a new name or into another category
 ```powershell
 PS> Copy-Item /Entities/example_category ./Entities/other_category/changed_name
 ```
-Similar to the powershell file system provider a copy doesn't include item in the source directory. Thes can be in clude by specifying the -Recurse parameter:
+Similar to the powershell file system provider a copy doesn't include item in the source directory. These can be included in the deletion by specifying the -Recurse parameter:
 ```powershell
 PS> Copy-Item /Entities/example_category /Entities/other_category/changed_name -Recurse
 ```
 The category /Entities/other_category/changed_name contains now copies of the entities and categories of the source category.
+Moving the category into another category includes the entities and subcategories of a category naturally:
+```powershell
+PS> Move-Item /Entities/example_category /Entities/other_category
+```
 An empty category can be removed at any time:
 ```powershell
-PS> Remove-Item /Entites/example_category
+PS> Remove-Item /Entities/example_category
 ```
 A category which contains entities or subcategories makes powershell ask for confirmation. This can be prevented by specifying the -Recurse parameter
 ```powershell
 PS> Remove-Item /Entites/example_category -Recurse
 ```
-
 
 
 
