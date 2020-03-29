@@ -17,8 +17,8 @@ Facet properties are created as child items of a Tag. Their name is unique withi
 * Bool: true or false
 * DateTime: a date including a time [see MSDN](https://docs.microsoft.com/en-us/dotnet/api/system.datetime)
 * Decimal: a large decimal number [see MSDN](https://docs.microsoft.com/en-us/dotnet/api/system.decimal)
-* Double: a floating pint number [see MSDN](https://docs.microsoft.com/en-us/dotnet/api/system.double)
-* Guid: a gloabll unique identifier [see MSDN](https://docs.microsoft.com/en-us/dotnet/api/system.guid)
+* Double: a floating point number [see MSDN](https://docs.microsoft.com/en-us/dotnet/api/system.double)
+* Guid: a global unique identifier [see MSDN](https://docs.microsoft.com/en-us/dotnet/api/system.guid)
 * Long: a number with decimals [see MSDN](https://docs.microsoft.com/en-us/dotnet/api/system.long)
 
 Names of Facet Properties exclude names which are already used internally to describe Facet Properties. These are:
@@ -49,26 +49,26 @@ PS>  Rename-Item .\example_tag -NewName changed_name
 ### Copy Tags
 Any Tag may be replicated with a different name by copying it.
 ```powershell
-PS> Copy-Item -Path /Tags/t -Destination  /Tags/tt
+PS> Copy-Item -Path /Tags/example_tag -Destination  /Tags/changed_name
 ```
 A copy of a Tag will always replicate the source Tags Facet Properties with the same name and type. But these are different properties from the perspective of the data model.
 
 ### Rename Facet Properties
 Like tags facet properties can renamed at any time:
 ```powershell
-PS> Rename-Item .\example_tag\example_property -NewName changed_name
+PS> Rename-Item ./example_tag/example_property -NewName changed_name
 ```
 
 ### Copy Facet Properties Between Tags
 If a Facet properties was created at a Tag and is needed by another Tag with the same definition (Name, ValueType) it can be copied to the other tag:
 ```powershell
-PS> Copy-Item -Path /Tags/t/p -Destination /Tags/tt
+PS> Copy-Item -Path /Tags/example_tag/example_property -Destination /Tags/other_tag
 ```
 
 ### Move Facet Properties Between Tags
 A Facet property might be moved from one Tag to another. Any data assigned to Items which are annotated with the Tag will also show the assigned value. This is possible because the value is associated with the Facet Properties internal identifier. The properties name and association with a specific Tag is stored independently.
 ```powershell
-PS> Copy-Item -Path /Tags/t/p -Destination /Tags/tt
+PS> Copy-Item -Path /Tags/example_tag/example_property -Destination /Tags/other_tag
 ```
 
 
