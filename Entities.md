@@ -33,9 +33,9 @@ PS> Get-Item \Entities\example_entity
 
 example_entity
   example_tag
-    example_property : 
+    example_property : <no value>
 ```
-The property 'example_property' doesn't have a value yet. 
+The property 'example_property' doesn't have a value assigned. This is visualized with the palceholder <no value>. If the property value is fetched it will be $null.
 
 ### Using Facet Property Values
 A property value can be assigned by using the Set-ItemProperty cmdlet at the entity:
@@ -59,6 +59,10 @@ assigned value
 PS> (Get-Item .\example_entity\example_tag).example_property
 assigned value
 ```
+The value of a property can be removed:
+```powershell
+PS> Clear-ItemPropertyValue .\example_entity\example_tag -Name "example_property"
+```
 
 ## Managing Entities
 Entities can be renamed at any time:
@@ -69,7 +73,7 @@ Entities can be removed at any time. Data of attached tags will be lost:
 ```powershell
 PS> Remove-Item /Entities/example_entity
 ```
-Enties may be moved or copied between categories ([more about Categories...](https://github.com/wgross/TreeStore/wiki/Categories))
+Entities may be moved or copied between categories ([more about Categories...](https://github.com/wgross/TreeStore/wiki/Categories))
 
 
 
