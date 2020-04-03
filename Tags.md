@@ -65,7 +65,7 @@ PS> Remove-Item -Path /Tags/example_tag -Recurse
 If a tag is assigned to at least one entity it can't be removed without forcing it:
 ```powershell
 PS> Remove-Item -Path /Tags/example_tag -Force
-Remove-Item: Can't delete tag(name='{this.tag.Name}'): It is used by at least one entity. Use -Force to delete anyway.
+Remove-Item: Can't delete tag(name='example_tag'): It is used by at least one entity. Use -Force to delete anyway.
 
 PS> Remove-Item -Path /Tags/example_tag -Force
 ```
