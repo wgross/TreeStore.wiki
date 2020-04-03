@@ -53,6 +53,21 @@ PS> Copy-Item -Path /Tags/example_tag -Destination  /Tags/changed_name
 ```
 A copy of a Tag will always replicate the source Tags Facet Properties with the same name and type. But these are different properties from the perspective of the data model.
 
+### Remove Tags
+An unused tag without properties can be deleted at any time:
+```powershell
+PS> Remove-Item -Path /Tags/example_tag
+```
+If the tag has properties -Recurse has to be specified or PowerShell will ask you for permission
+```powershell
+PS> Remove-Item -Path /Tags/example_tag -Recurse
+```
+If a tag is assigned to at least one entity it can't be removed without forcing it:
+```powershell
+PS> Remove-Item -Path /Tags/example_tag -Force
+```
+In this case it makes no difference if the tag has properties or not or if values are assigned to the properties or not.
+
 ### Rename Facet Properties
 Like tags facet properties can renamed at any time:
 ```powershell
