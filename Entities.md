@@ -69,9 +69,17 @@ Entities can be renamed at any time:
 ```powershell
 PS> Rename-Item /Entities/example_entity -NewName changed_name
 ```
-Entities can be removed at any time. Data of attached tags will be lost:
+Entities having no tags assigned can be removed at any time:
 ```powershell
 PS> Remove-Item /Entities/example_entity
+```
+Entities having tags assigned but no properties set may be removed with -Recurse:
+```powershell
+PS> Remove-Item /Entities/example_entity -Recurse
+```
+if properties of assigned tags have values set deletion will require -Force:
+```powershell
+PS> Remove-Item /Entities/example_entity -Recurse
 ```
 Entities may be moved or copied between categories ([more about Categories...](https://github.com/wgross/TreeStore/wiki/Categories))
 
