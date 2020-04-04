@@ -79,10 +79,22 @@ PS> Remove-Item /Entities/example_entity -Recurse
 ```
 if properties of assigned tags have values set deletion will require -Force:
 ```powershell
-PS> Remove-Item /Entities/example_entity -Recurse
+PS> Remove-Item /Entities/example_entity -Recurse -Force
+RemoveItem: Can't delete entity(name='example_entity'): It is has property values. Use -Force to delete anyway."
+
+PS> Remove-Item /Entities/example_entity -Recurse -Force
 ```
 Entities may be moved or copied between categories ([more about Categories...](https://github.com/wgross/TreeStore/wiki/Categories))
 
+## Managing Assigned Tags
+Assigned tags can be removed from an entity:
+```powershell
+PS> Remove-Item /Entities/example_entity/example_tag
+```
+If this would cause loss of property values -Force must be specified. Otherwise the operation will fail:
+```powershell
+PS> Remove-Item /Entities/example_entity/example_tag
+RemoveItem: Can't delete assigned tag(name='example_tag'): Its properties have values. Use -Force to delete anyway."
 
-
-
+PS> Remove-Item /Entities/example_entity/example_tag -Force
+```
