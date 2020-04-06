@@ -84,9 +84,6 @@ PS> Copy-Item -Path /Tags/example_tag/example_property -Destination /Tags/other_
 ```
 
 ### Move Facet Properties Between Tags
-A Facet property might be moved from one Tag to another. Any data assigned to Items which are annotated with the Tag will also show the assigned value. This is possible because the value is associated with the Facet Properties internal identifier. The properties name and association with a specific Tag is stored independently.
-```powershell
-PS> Copy-Item -Path /Tags/example_tag/example_property -Destination /Tags/other_tag
-```
+Moving a facet property between Tags is currently possible because of a design flaw: Moving is implemented using Copy and remove which isn't moving because the property looses its Id and therefore its data assigned at entities. In the future moving will be excluded from the allowed operations of facet proprties.
 
 
