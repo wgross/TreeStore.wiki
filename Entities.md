@@ -35,7 +35,7 @@ example_entity
   example_tag
     example_property : <no value>
 ```
-The property 'example_property' doesn't have a value assigned. This is visualized with the palceholder <no value>. If the property value is fetched it will be $null.
+The property 'example_property' doesn't have a value assigned. This is visualized with the placeholder &lt;no value&gt;. If the property value is fetched it will be $null.
 
 ### Using Facet Property Values
 A property value can be assigned by using the Set-ItemProperty cmdlet at the entity:
