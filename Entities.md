@@ -40,7 +40,7 @@ The property 'example_property' doesn't have a value assigned. This is visualize
 ### Using Facet Property Values
 A property value can be assigned by using the Set-ItemProperty cmdlet at the entity:
 ```powershell
-PS> Set-ItemProperty /Entities/example_entity/example_tag -Name "assigned value"
+PS> Set-ItemProperty /Entities/example_entity/example_tag -Name example_property -Value "assigned value"
 
 PS> Get-Item example_entity
 
